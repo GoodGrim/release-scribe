@@ -1,0 +1,77 @@
+*{box-sizing:border-box}
+:root{--ink:#1d2541;--blue:#3446b7;--muted:#525e78;--line:#d8dfed;--warn:#90430b;--mist:#edf1fa}
+body{margin:0;color:var(--ink);background:#f5f6fb;font:15px/1.48 system-ui,sans-serif}
+.wrap{width:min(1180px,93%);margin:auto}
+header{background:#1a2143;color:white}
+.bar,.intro,.row,button,#stats,.switch{display:flex;align-items:center;gap:12px}
+.bar{height:74px}
+.bar b{font-size:21px;letter-spacing:-.7px}
+.bar span{margin-left:auto;color:#dce5ff;font-size:13px}
+.bar span::before{content:'';display:inline-block;width:7px;height:7px;border-radius:8px;background:#98e4ff;margin-right:8px}
+.intro,.row{justify-content:space-between}
+.intro{margin:32px 0 25px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(31px,4vw,47px)/1.17 Georgia,serif;letter-spacing:-1.6px}
+.intro p{margin-top:7px;color:var(--muted)}
+button,input,textarea{border-radius:8px;border:1px solid #bdc6da;color:inherit;background:white}
+button{min-height:40px;padding:0 14px;cursor:pointer;font:600 14px system-ui;justify-content:center;gap:8px;white-space:nowrap}
+button:hover{background:#e6eafa}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #6370de;outline-offset:3px}
+#download,.apply{color:white;background:var(--blue);border-color:transparent}
+#download{min-height:46px;padding:0 20px}
+#download:hover,.apply:hover{background:#2f377c}
+#download:disabled{background:#e1e4ee;color:#515d80;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:20px;align-items:start}
+section{min-width:0;background:#fff;border-radius:18px;border:1px solid var(--line);padding:24px;box-shadow:0 4px 12px #20234605}
+h2,.row label{font-size:20px;letter-spacing:-.65px;font-weight:680}
+input,textarea,pre,code{font:13px/1.7 Consolas,"Courier New",monospace}
+input{width:100%;padding:8px 11px;min-height:40px}
+textarea{width:100%;min-height:258px;margin:18px 0 5px;padding:15px;display:block;resize:vertical;line-height:1.95;background:#f7f9ff;color:#212d54;overflow-wrap:anywhere}
+#hint,details,form p,#message,footer{font-size:13px;color:var(--muted)}
+#hint{margin-top:10px}
+code{font-weight:bold}
+summary{cursor:pointer;color:var(--blue);font-weight:600;margin:8px 0}
+#review:not(:empty){border-top:1px solid var(--line);padding-top:17px;margin-top:18px}
+#review h3{font-size:16px}
+form{background:#fff5e4;border-radius:12px;padding:15px;margin-top:12px}
+form label{font-size:13px;color:var(--warn);font-weight:700}
+form input{margin:7px 0}
+form p,#message{color:var(--warn)}
+form button{display:inline-flex;margin:12px 8px 0 0}
+#version{max-width:145px;font-size:15px;text-align:right}
+#stats{margin:19px 0 0;gap:7px;flex-wrap:wrap}
+#stats span{font-size:13px;font-weight:600;padding:5px 10px;background:var(--mist);border-radius:6px}
+#stats .warning{background:#fff1d7;color:var(--warn)}
+#stats .done{background:#e6edff;color:#243484}
+#message:not(:empty){margin-top:10px}
+.switch{border-bottom:1px solid var(--line);margin:16px 0 20px;gap:17px}
+.switch button{border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);padding:0 3px}
+.switch [aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+article,pre{overflow-wrap:anywhere}
+article h2{font:normal 32px Georgia,serif;letter-spacing:-1px}
+article h3{margin:16px 0 6px;font-size:17px;letter-spacing:-.3px}
+article ul{margin:0;padding-left:22px}
+article li{margin-top:5px}
+li::marker{color:var(--blue)}
+pre{white-space:pre-wrap;background:#f3f6fd;padding:16px;border-radius:10px}
+footer{text-align:center;padding:22px}
+@media(max-width:900px){
+ .grid{grid-template-columns:1fr}
+ .wrap{max-width:710px}
+}
+@media(max-width:600px){
+ .bar{height:64px;gap:8px}
+ .bar b{font-size:18px}
+ .bar span{font-size:11px}
+ .intro{align-items:stretch;flex-direction:column;margin:22px 0 17px}
+ .grid{gap:15px}
+ section{padding:16px}
+ .row label{font-size:17px}
+ button{font-size:13px;padding:0 11px;min-height:43px}
+ textarea{padding:10px;line-height:1.6;min-height:280px}
+ #stats span{font-size:12px;padding:4px 7px}
+ #stats{gap:4px}
+ input{font-size:16px}
+}
+@media(max-width:360px){.bar span{display:none}.row{gap:6px}.row button{padding:0 7px}}

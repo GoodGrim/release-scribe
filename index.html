@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Release Scribe | Release notes from commit titles</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><div class="wrap bar">
+    <svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none">
+      <rect width="36" height="36" rx="10" fill="#98e4ff"/>
+      <path d="M9 10h18M9 17h12M9 24h7m4 3 8-8" stroke="#202746" stroke-width="3.3"/>
+    </svg>
+    <b>Release Scribe</b><span>Local workspace</span>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>Draft release notes</h1>
+        <p>Paste commit titles, review exceptions and export Markdown.</p></div>
+      <button id="download" disabled>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5"/></svg>
+        Download .md</button>
+    </div>
+    <div class="grid">
+      <section>
+        <div class="row"><h2><label for="source">Commit titles</label></h2>
+          <button id="demo">Load example</button></div>
+        <textarea id="source" placeholder="feat(search): add saved filters" aria-describedby="hint" spellcheck="false" autocapitalize="off"></textarea>
+        <p id="hint">One title per line. Mark breaking changes with <code>!</code> before the colon.</p>
+        <details><summary>Supported types and limits</summary>
+          <p>Use feat, fix, perf, docs, build, ci, chore, refactor, style, test or revert. Add an optional scope, as in <code>fix(api): retry requests</code>. Up to 100 titles, 240 characters each.</p>
+        </details>
+        <div id="review"></div>
+      </section>
+      <section>
+        <div class="row"><label for="version">Release</label><input id="version" value="v1.8.0" maxlength="32" spellcheck="false"></div>
+        <div class="status" aria-live="polite">
+          <div id="stats"></div><p id="message"></p>
+        </div>
+        <div class="switch" aria-label="View">
+          <button id="preview" aria-pressed="true">Preview</button>
+          <button id="raw" aria-pressed="false">Markdown</button>
+        </div>
+        <article id="notes" aria-label="Release notes"></article>
+        <pre id="markdown" hidden></pre>
+      </section>
+    </div>
+    <footer>All processing stays in this tab. Refreshing restores the example.</footer>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
